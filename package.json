@@ -1,0 +1,8 @@
+{
+  "name": "microservices",
+  "workspaces": [
+    "./packages/*",
+    "./services/*"
+  ],
+  "private": true
+}

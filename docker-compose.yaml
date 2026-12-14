@@ -1,0 +1,21 @@
+services:
+  auth-service-db:
+    image: postgres:18-alpine
+    container_name: auth-service-db
+    environment:
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=admin
+      - POSTGRES_DB=auth-service-db
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "admin", "-d", "auth-service-db"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    volumes:
+      - auth-service-db-data:/var/lib/postgresql
+
+volumes:
+  auth-service-db-data:
