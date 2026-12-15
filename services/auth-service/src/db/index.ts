@@ -1,6 +1,6 @@
 import { Pool } from "pg";
-import { env } from "../src";
-import { pinoLogger } from "shared";
+import { env } from "../index";
+import { pinoLogger } from "shared-pkg";
 import { drizzle } from "drizzle-orm/node-postgres";
 
 export const startDb = async () => {

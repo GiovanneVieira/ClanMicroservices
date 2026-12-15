@@ -1,12 +1,14 @@
 {
-  "name": "shared",
+  "name": "shared-pkg",
   "module": "./src/index.ts",
   "type": "module",
+  "scripts": {
+    "build": "bun build src/index.ts --sourcemap --outdir ./dist --target bun"
+  },
   "exports": {
     "types": "./src/index.ts",
     "default": "./src/index.ts",
     "import": "./src/index.ts"
-
   },
   "private": true,
   "devDependencies": {

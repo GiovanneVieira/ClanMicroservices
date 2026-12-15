@@ -1,4 +1,5 @@
 import { AuthRequestDTO, AuthResponseDTO } from "../dto/auth.dto";
+import { EmailAlreadyExistsException } from "../exception/emailAlreadyExists.exception";
 import { AuthRepository } from "../repository/AuthRepository";
 
 export class AuthService {
@@ -7,7 +8,13 @@ export class AuthService {
   async register(
     requestDto: AuthRequestDTO,
   ): Promise<AuthResponseDTO | undefined> {
+    if (await this.authRepository.existsByEmail(requestDto.email)) {
+      throw new EmailAlreadyExistsException();
+    }
     const savedUser = await this.authRepository.save(requestDto);
-    return; 
+    return {
+      accessToken: "abcd",
+      refreshToken: "efgh",
+    };
   }
 }

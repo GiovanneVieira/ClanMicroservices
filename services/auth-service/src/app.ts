@@ -1,8 +1,10 @@
 import { Hono } from "hono";
-import { structuredLoggerMiddleware } from "shared";
+import { structuredLoggerMiddleware } from "shared-pkg";
+import { httpExceptionHandler } from "shared-pkg";
+import { authRoutes } from "./auth/routes/authRoutes";
 
 export const createApp = () => {
-  const app = new Hono();
+  const app = new Hono().basePath("/auth-service");
   app.use(structuredLoggerMiddleware);
 
   app.get("/health", (c) => {
@@ -10,6 +12,10 @@ export const createApp = () => {
       status: "ok",
     });
   });
-  
+
+  app.route("/", authRoutes());
+
+  app.onError(httpExceptionHandler);
+
   return app;
 };

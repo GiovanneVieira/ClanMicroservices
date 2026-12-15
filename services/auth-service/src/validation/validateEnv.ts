@@ -1,4 +1,4 @@
-import { pinoLogger } from "shared";
+import { pinoLogger } from "shared-pkg";
 import { z } from "zod";
 
 export const envSchema = z.object({

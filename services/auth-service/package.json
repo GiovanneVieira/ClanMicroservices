@@ -1,21 +1,24 @@
 {
   "name": "auth-service",
+  "type": "module",
   "scripts": {
     "dev": "bun run --hot src/index.ts",
     "db:generate": "bunx drizzle-kit generate",
-    "db:migrate": "bunx drizzle-kit migrate"
+    "db:migrate": "bunx drizzle-kit migrate",
+    "build": "bun build src/index.ts --sourcemap --outdir ./dist --target bun"
   },
   "dependencies": {
     "drizzle-orm": "^1.0.0-rc.6",
     "hono": "^5.0.0",
     "jose": "^6.3.1",
     "pg": "^8.23.1",
-    "shared": "workspace:*",
+    "shared-pkg": "workspace:*",
+    "tsx": "^4.23.16",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@hono/cli": "^1.0.0",
-    "@types/bun": "latest",
+    "@types/bun": "^1.4.5",
     "@types/pg": "^8.23.1",
     "drizzle-kit": "^1.0.0-rc.6"
   }
