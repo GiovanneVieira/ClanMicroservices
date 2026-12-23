@@ -1,0 +1,66 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "b1e19c02-fa40-4dc9-9d02-54b6d71b1b3d",
+  "prevIds": [
+    "f7c3be31-28d0-48b9-8d19-3ac166934f46"
+  ],
+  "footprints": [
+    {
+      "statementType": "rename_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "user_credentials"
+      ],
+      "writes": [
+        "s|tbl|public.user_credentials",
+        "n|tbl|public.user_credentials",
+        "n|rel|public.user_credentials",
+        "n|type|public.user_credentials",
+        "s|tbl|public.auth_credentials",
+        "n|tbl|public.auth_credentials",
+        "n|rel|public.auth_credentials",
+        "n|type|public.auth_credentials"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "refresh_token",
+        "expires_at"
+      ],
+      "writes": [
+        "s|colprop|public.refresh_token.expires_at.default"
+      ],
+      "reads": [
+        "n|tbl|public.refresh_token",
+        "n|sch|public",
+        "n|col|public.refresh_token.expires_at"
+      ],
+      "sqlHash": "6de9c7ebe3d807ce"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "rename",
+      "key": "tables\u0000[\"public\",\"user_credentials\"]",
+      "set": {
+        "name": "auth_credentials"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"refresh_token\",\"expires_at\"]",
+      "set": {
+        "default": "'2026-12-30 00:07:23.371'"
+      }
+    }
+  ]
+}

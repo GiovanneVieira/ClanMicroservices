@@ -14,7 +14,7 @@ CREATE TABLE "refresh_token" (
 	"user_id" uuid NOT NULL,
 	"token" text NOT NULL UNIQUE,
 	"created_at" timestamp DEFAULT now(),
-	"expires_at" timestamp DEFAULT '2026-12-21 22:56:59.415'
+	"expires_at" timestamp DEFAULT '2026-12-29 20:12:23.125'
 );
 --> statement-breakpoint
 ALTER TABLE "refresh_token" ADD CONSTRAINT "refresh_token_user_id_user_credentials_id_fkey" FOREIGN KEY ("user_id") REFERENCES "user_credentials"("id");

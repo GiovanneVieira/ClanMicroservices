@@ -8,11 +8,14 @@
     "build": "bun build src/index.ts --sourcemap --outdir ./dist --target bun"
   },
   "dependencies": {
+    "@testcontainers/postgresql": "^12.2.3",
+    "@testcontainers/redis": "^12.2.3",
     "drizzle-orm": "^1.0.0-rc.6",
     "hono": "^5.0.0",
     "jose": "^6.3.1",
     "pg": "^8.23.1",
     "shared-pkg": "workspace:*",
+    "testcontainers": "^12.2.3",
     "tsx": "^4.23.16",
     "zod": "^4.6.7"
   },
@@ -20,6 +23,7 @@
     "@hono/cli": "^1.0.0",
     "@types/bun": "^1.4.5",
     "@types/pg": "^8.23.1",
-    "drizzle-kit": "^1.0.0-rc.6"
+    "drizzle-kit": "^1.0.0-rc.6",
+    "vitest": "^5.1.2"
   }
 }

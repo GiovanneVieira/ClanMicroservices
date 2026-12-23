@@ -1,14 +1,12 @@
-import {
-  authCredentials,
-  AuthCredentialsInsert,
-} from "../../db/schemas/AuthCredentials.schema";
+import { AuthCredentials } from "../../db/schemas/AuthCredentials.schema";
 import { AuthRepository } from "./AuthRepository";
-import { NodePgDatabase } from "drizzle-orm/node-postgres";
 import { eq } from "drizzle-orm";
+import { authCredentials } from "../../db/schemas/AuthCredentials.schema";
+import { DbType } from "../..";
 
 export class AuthRepositoryImpl implements AuthRepository {
-  constructor(private readonly db: NodePgDatabase) {}
-  async existsByEmail(email: string): Promise<boolean | undefined> {
+  constructor(private readonly db: DbType) {}
+  async existsByEmail(email: string): Promise<boolean> {
     const [result] = await this.db
       .select()
       .from(authCredentials)
@@ -17,7 +15,7 @@ export class AuthRepositoryImpl implements AuthRepository {
     return result !== undefined;
   }
 
-  async findByEmail(email: string): Promise<AuthCredentialsInsert | undefined> {
+  async findByEmail(email: string): Promise<AuthCredentials> {
     const [result] = await this.db
       .select()
       .from(authCredentials)
@@ -26,9 +24,7 @@ export class AuthRepositoryImpl implements AuthRepository {
 
     return result;
   }
-  async save(
-    entity: AuthCredentialsInsert,
-  ): Promise<AuthCredentialsInsert | undefined> {
+  async save(entity: AuthCredentials): Promise<AuthCredentials> {
     const [result] = await this.db
       .insert(authCredentials)
       .values(entity)
@@ -36,7 +32,7 @@ export class AuthRepositoryImpl implements AuthRepository {
 
     return result;
   }
-  async findById(id: string): Promise<AuthCredentialsInsert | undefined> {
+  async findById(id: string): Promise<AuthCredentials> {
     const [result] = await this.db
       .select()
       .from(authCredentials)
@@ -45,7 +41,19 @@ export class AuthRepositoryImpl implements AuthRepository {
 
     return result;
   }
-  async findAll(): Promise<AuthCredentialsInsert[] | undefined> {
-    return await this.db.select().from(authCredentials);
+  async findAll(): Promise<AuthCredentials[]> {
+    const result = await this.db.select().from(authCredentials);
+    return result;
+  }
+
+  async findByRefreshToken(token: string): Promise<AuthCredentials> {
+    const [result] = await this.db.query.authCredentials.findMany({
+      where: {
+        refreshTokens: {
+          token: token,
+        },
+      },
+    });
+    return result;
   }
 }

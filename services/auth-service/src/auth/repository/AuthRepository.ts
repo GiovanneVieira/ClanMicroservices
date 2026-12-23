@@ -1,11 +1,13 @@
 import { SimpleRepository } from "shared-pkg";
-import { AuthCredentialsInsert } from "../../db/schemas/AuthCredentials.schema";
-import { uuid } from "zod";
+import {
+  AuthCredentials,
+} from "../../db/schemas/AuthCredentials.schema";
 
 export interface AuthRepository extends SimpleRepository<
-  AuthCredentialsInsert,
+  AuthCredentials,
   string
 > {
-  findByEmail(email: string): Promise<AuthCredentialsInsert | undefined>;
-  existsByEmail(email: string): Promise<boolean | undefined>;
+  findByEmail(email: string): Promise<AuthCredentials>;
+  findByRefreshToken(tokenId: string): Promise<AuthCredentials>;
+  existsByEmail(email: string): Promise<boolean>;
 }

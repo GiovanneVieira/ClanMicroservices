@@ -1,6 +1,10 @@
 import { pgTable, text, timestamp } from "drizzle-orm/pg-core";
 import { uuid } from "drizzle-orm/pg-core";
 import { authCredentials } from "./AuthCredentials.schema";
+import { AppDate } from "shared-pkg";
+import { validateEnv } from "../../validation/validateEnv";
+
+const env = await validateEnv();
 
 export const refreshToken = pgTable("refresh_token", {
   id: uuid("id").primaryKey().defaultRandom(),
@@ -10,6 +14,9 @@ export const refreshToken = pgTable("refresh_token", {
   token: text("token").notNull().unique(),
   createdAt: timestamp("created_at").defaultNow(),
   expiresAt: timestamp("expires_at").default(
-    new Date(Date.now() + 1000 * 60 * 60 * 24 * 7),
+    new AppDate(Date.now() + env.REFRESH_TOKEN_EXPIRATION).getDate(),
   ),
 });
+
+export type RefreshToken = typeof refreshToken.$inferSelect;
+export type RefreshTokenInsert = typeof refreshToken.$inferInsert;

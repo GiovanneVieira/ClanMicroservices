@@ -2,7 +2,7 @@
   "type": "base",
   "version": "10",
   "dialect": "postgres",
-  "id": "b7a8fe47-4ea3-4a55-93fc-9375c313397b",
+  "id": "f7c3be31-28d0-48b9-8d19-3ac166934f46",
   "prevIds": [
     "00000000-0000-0000-0000-000000000000"
   ],
@@ -263,7 +263,7 @@
       "typeSchema": null,
       "notNull": false,
       "dimensions": 0,
-      "default": "'2026-12-21 22:56:59.415'",
+      "default": "'2026-12-29 20:12:23.125'",
       "generated": null,
       "identity": null,
       "entityType": "columns"

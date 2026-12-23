@@ -1,7 +1,7 @@
 import { boolean, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
 import { Role, roleEnum } from "../enums/role";
 
-export const authCredentials = pgTable("user_credentials", {
+export const authCredentials = pgTable("auth_credentials", {
   id: uuid("id").primaryKey().defaultRandom(),
   email: text("email").notNull().unique(),
   password: text("password").notNull(),
@@ -14,4 +14,4 @@ export const authCredentials = pgTable("user_credentials", {
 });
 
 export type AuthCredentialsInsert = typeof authCredentials.$inferInsert;
-export type AuthCredentialsSelect = typeof authCredentials.$inferSelect;
+export type AuthCredentials = typeof authCredentials.$inferSelect;

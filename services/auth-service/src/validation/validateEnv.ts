@@ -24,18 +24,23 @@ export const envSchema = z.object({
       error: "Db url must be a valid URL",
     })
     .startsWith("postgresql://"),
-  REFRESH_TOKEN_SECRET: z
-    .string({
-      error: "Secret must be at least 32 characters long",
+  REDIS_URL: z
+    .url({
+      error: "Redis url must be a valid URL",
     })
-    .min(32),
+    .startsWith("redis://"),
+  REDIS_SECRET: z.string().min(32, {
+    error: "Redis secret should be at least 32 characters long",
+  }),
   REFRESH_TOKEN_EXPIRATION: z
     .string()
     .refine(
       (val) => {
-        const tokenParsed = parseInt(val);
+        const expirationParsed = parseInt(val);
         return (
-          !isNaN(tokenParsed) && tokenParsed > 0 && tokenParsed % 1000 === 0
+          !isNaN(expirationParsed) &&
+          expirationParsed > 0 &&
+          expirationParsed % 1000 === 0
         );
       },
       {
@@ -44,12 +49,32 @@ export const envSchema = z.object({
       },
     )
     .transform((val) => parseInt(val))
-    .default(1000 * 60 * 60 * 24 * 7),
+    .default(60 * 60 * 24 * 7),
+  ACCESS_TOKEN_EXPIRATION: z
+    .string()
+    .refine(
+      (val) => {
+        const expirationParsed = parseInt(val);
+        return (
+          !isNaN(expirationParsed) &&
+          expirationParsed > 0 &&
+          expirationParsed % 1000 === 0
+        );
+      },
+      {
+        error:
+          "Expiration must be a string representing a positive number in milliseconds",
+      },
+    )
+    .transform((val) => parseInt(val))
+    .default(60 * 15),
+  JWT_TOKEN_SECRET: z.string().min(32, {
+    error: "JWT secret should be at least 32 characters long",
+  }),
 });
 
 export const validateEnv = async () => {
   const result = await envSchema.safeParseAsync(process.env);
-
   if (!result.success) {
     pinoLogger.error(
       z.treeifyError(result.error),

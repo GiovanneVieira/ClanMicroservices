@@ -1,4 +1,4 @@
-import { ContentfulStatusCode } from "hono/utils/http-status";
+import { type ContentfulStatusCode } from "hono/utils/http-status";
 
 export abstract class BusinessException extends Error {
   status: ContentfulStatusCode;

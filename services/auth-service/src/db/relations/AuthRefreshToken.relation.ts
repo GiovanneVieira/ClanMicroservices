@@ -7,12 +7,12 @@ export const userRefreshTokenRelation = defineRelations(
   (r) => {
     return {
       refreshToken: {
-        user: r.one.authCredentials({
+        credentials: r.one.authCredentials({
           from: r.refreshToken.userId,
           to: r.authCredentials.id,
         }),
       },
-      userCredentials: {
+      authCredentials: {
         refreshTokens: r.many.refreshToken(),
       },
     };
